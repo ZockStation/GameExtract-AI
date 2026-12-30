@@ -1,0 +1,20 @@
+{
+  "host": "127.0.0.1",
+  "port": 18492,
+  "backend": "cpu",
+  "device": 0,
+  "threads": 4,
+  "ui": false,
+  "lazy_load": false,
+  "idle_unload_ms": 0,
+  "max_loaded_models": 2,
+  "models": [
+    {
+      "id": "parakeet",
+      "family": "parakeet_tdt",
+      "path": "{PARAKEET}",
+      "task": "asr",
+      "mode": "offline"
+    }
+  ]
+}

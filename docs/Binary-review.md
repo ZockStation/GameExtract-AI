@@ -1,0 +1,22 @@
+# v0.1.0-alpha · Prüfstand / Review status
+
+**Quellcode-Release.** Apache-2.0 gilt für die eigenen Projektinhalte. Die separat installierten Werkzeuge werden als externe Prozesse oder in der Gast-VM verwendet. Es werden keine Bibliotheken in die Veröffentlichung eingebunden. Alle Drittanbieterpakete werden manuell beschafft. Die lokale Dateiliste lädt beim Öffnen nichts nach. Erst der Nutzer öffnet die Anbieterlinks. Die folgenden Prüfergebnisse beschreiben externe Pakete, die nicht zur Weitergabe freigegeben werden.
+
+**Source-only release.** Apache-2.0 covers original project content. Separately installed programs run as external processes or inside the guest. The release links no binary libraries. All third-party packages are obtained manually. The local checklist has no remote resources and only links to vendors. Findings below concern external packages excluded from distribution.
+
+[GPL v2 §0](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html) · [GPL v3 §2](https://www.gnu.org/licenses/gpl-3.0.en.html) · [NVIDIA CUDA terms](https://docs.nvidia.com/cuda/archive/12.4.0/eula/index.html) · [Third-party terms](Third-party.md)
+
+## Nachweise / Evidence
+
+- [QEMU Windows](https://qemu.weilnetz.de/w64/) 20261218. SHA-512 verified against the installer pin. The exact extraction filters produced one executable, 114 DLLs and 28 firmware images. [Per-file SHA-256 inventory](QEMU-inventory.md). The package carries COPYING, COPYING.LIB, selected firmware terms and general documentation. Those files do not establish an individual license and matching source revision for every shipped dependency. The extraction filters also omit separate notice files. Examples requiring reconciliation include libjbig-0.dll, libGLESv2.dll and slof.bin. [QEMU licensing](https://gitlab.com/qemu-project/qemu/-/blob/master/LICENSE).
+- [FFmpeg 7.1](https://ffmpeg.org/doxygen/7.1/md_LICENSE.html). The verified imageio-ffmpeg 0.6.0 Windows wheel contains a static build with --enable-gpl and --enable-version3. Treat this executable as GPL-3.0-or-later. No --enable-nonfree flag found. Includes x264, x265, Xvid and other libraries. These flags do not supply a versioned bill of materials for all linked code.
+- [vgmstream r2168](https://github.com/vgmstream/vgmstream/releases/tag/r2168). The verified Windows archive includes FFmpeg shared libraries, CELT, mpg123, Speex and Vorbis. Its avcodec configuration enables libopus and lacks GPL, version3 and nonfree flags. This is a separate build from the standalone FFmpeg executable.
+- [OpenCode v2.7.0](https://github.com/anomalyco/opencode/tree/v2.7.0/packages/cli-rs) ships a single Windows executable in the inspected ZIP. Upstream has a notice-generation script. Release asset names alone do not link every embedded component to the final executable. repak contains both MIT and Apache texts. retoc carries a LICENSE. Check exact dependency revisions in addition to the parent licenses.
+- llama.cpp includes LLVM OpenMP notices. The separate CUDA package includes cuBLAS, cuBLASLt and cudart. The audio.cpp CPU archive includes Microsoft runtime DLLs and additional notices. These remain subject to upstream terms. Installer selection of executables and DLLs does not preserve all adjacent notices.
+- [Direct licenses and Alpine metadata](Third-party.md) and [package pins](../templates/downloads.txt) remain applicable. The PowerShell guest includes .NET components. A complete build-specific mapping for nested dependencies and firmware has not been established. A named license at repository level is insufficient for this audit.
+
+## Grenzen / Limits
+
+Für die eigenständige lokale Ausführung wurde kein generelles Verbot festgestellt. Die individuelle Lizenzkette aller eingebetteten Komponenten ist nicht vollständig belegt. Bei unklarer Berechtigung das betroffene Paket nicht verwenden. Die Skript-VM kann mit **--no-vm** ausgelassen werden. Es gibt keinen Rückfall auf Host-Ausführung. Bei einer künftigen Weitergabe von Laufzeitpaketen wären Herkunft, Lizenztexte, Quellcodepflichten und Weitergaberechte zusätzlich zu prüfen.
+
+No general prohibition on separate local execution was identified. The complete chain of embedded licenses is unverified. If your use rights are unclear, do not use that package. **--no-vm** skips guest setup without enabling host script execution. Any future binary distribution would require a separate check of provenance, notices, source obligations and redistribution rights.

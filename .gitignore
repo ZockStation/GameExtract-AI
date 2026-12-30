@@ -1,0 +1,39 @@
+# Deny by default, including local configs, credentials, games and logs.
+/*
+!/.gitignore
+!/.gitattributes
+!/*.md
+!/Install.cmd
+!/install.py
+!/GameExtract AI starten.bat
+!/Agent/
+!/Werkzeuge/
+!/tests/
+!/templates/
+!/Arbeitsaufträge/
+!/docs/
+/Agent/*
+!/Agent/start.py
+!/Agent/context_manager.py
+!/Agent/test.py
+/Werkzeuge/*
+!/Werkzeuge/*.py
+!/Werkzeuge/Audio.md
+!/Werkzeuge/VM/
+/Werkzeuge/VM/*
+!/Werkzeuge/VM/*.py
+!/Werkzeuge/VM/alpine.json
+!/Werkzeuge/VM/test.ps1
+/tests/*
+!/tests/*.py
+/templates/*
+!/templates/*.json
+!/templates/*.txt
+/Arbeitsaufträge/*
+!/Arbeitsaufträge/Ground Zero.md
+!/Arbeitsaufträge/UE.md
+/docs/*
+!/docs/*.md
+!/files.txt
+!/LICENSE
+!/NOTICE

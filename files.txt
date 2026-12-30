@@ -1,0 +1,47 @@
+.gitattributes
+.gitignore
+Agent/context_manager.py
+Agent/start.py
+Agent/test.py
+Arbeitsaufträge/Ground Zero.md
+Arbeitsaufträge/UE.md
+CONTRIBUTING.md
+GameExtract AI starten.bat
+Install.cmd
+LICENSE
+NOTICE
+README.de.md
+README.md
+RELEASE.md
+Werkzeuge/Audio.md
+Werkzeuge/VM/alpine.json
+Werkzeuge/VM/build.py
+Werkzeuge/VM/host.py
+Werkzeuge/VM/runner.py
+Werkzeuge/VM/test.ps1
+Werkzeuge/flow.py
+Werkzeuge/gx.py
+Werkzeuge/gxstore.py
+Werkzeuge/ledger.py
+docs/Binary-review.md
+docs/Ground-Zero.md
+docs/QEMU-inventory.md
+docs/Third-party.md
+docs/Verification.md
+install.py
+templates/Ground Zero - Testauftrag.txt
+templates/asr.json
+templates/backend.txt
+templates/downloads.txt
+templates/opencode.json
+templates/sha256.txt
+templates/umgebung.json
+tests/dbctx.py
+tests/dbgate.py
+tests/dbtest.py
+tests/fixtures.py
+tests/smoke.py
+tests/tctx.py
+tests/testflow.py
+tests/testvm.py
+tests/unit.py
